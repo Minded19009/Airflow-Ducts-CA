@@ -1,4 +1,4 @@
-# Airflow Ducts — Homepage Pricing V9
+# Airflow Ducts — Homepage Testimonials V10
 
 This cumulative homepage review package contains all approved global components and homepage sections plus the redesigned Pricing section.
 
@@ -29,3 +29,5 @@ The Hidden Benefits section replaces the carousel with six fully visible respons
 The Why Choose Us section uses the original technician cutout in a branded navy visual panel and presents the exact existing introduction and four trust points in responsive cards.
 
 The Pricing section provides accessible province tabs for Ontario, Alberta, Saskatchewan, Manitoba and British Columbia. Each tab retains the existing Basic and Premium prices, services, notes and Book Now actions in a fully responsive card layout.
+
+Testimonials V10 adds all seven original customer reviews after Pricing, with responsive cards, touch scrolling, previous/next controls and keyboard navigation. Review wording, names and locations are unchanged. Previously approved sections and global assets are unchanged.
