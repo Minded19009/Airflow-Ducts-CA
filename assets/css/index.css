@@ -2568,3 +2568,44 @@
 @media(max-width:800px){.province-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.province-place,.province-place:nth-last-child(-n+2){grid-column:auto}.province-place:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.province-place:last-child .province-place__info{border-top:0;border-left:3px solid #f05228;display:flex;flex-direction:column;justify-content:center}.province-place__photo{height:210px}}
 @media(max-width:520px){.province-gallery{padding:0 20px 72px}.province-gallery__grid{grid-template-columns:minmax(0,1fr);gap:18px}.province-place,.province-place:last-child{display:block;grid-column:auto;border-radius:20px}.province-place__photo{height:195px}.province-place h2{font-size:26px}.province-place__info,.province-place:last-child .province-place__info{padding:20px 22px;border-left:0;border-top:3px solid #f05228}.province-place__address{font-size:14px}.province-place__label{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.province-place,.province-place__photo img{transition:none}.province-place:hover,.province-place:hover img{transform:none}}
+
+/* V15 — contact finale, scoped to preserve approved sections. */
+.home-contact{position:relative;isolation:isolate;overflow:hidden;background:#092548;color:#fff;padding:clamp(76px,8vw,118px) 24px}
+.home-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0 0,#1b508570,transparent 55%),linear-gradient(115deg,transparent 55%,#ffffff03 55%,#ffffff03 75%,transparent 75%)}
+.home-contact__glow{position:absolute;z-index:-1;width:550px;height:550px;border-radius:50%;right:-270px;bottom:-250px;background:#f0522819;box-shadow:0 0 150px 75px #f0522810;pointer-events:none}
+.home-contact__inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.home-contact__symbol{width:64px;height:64px;display:grid;place-items:center;border:1px solid #ffffff24;border-radius:18px;background:#ffffff08;margin-bottom:30px;transform:rotate(-6deg)}
+.home-contact__symbol svg{width:35px;height:35px;fill:none;stroke:#ff825f;stroke-width:1.7;transform:rotate(6deg)}
+.home-contact h2#contact-heading{margin:0 0 27px;font:600 clamp(40px,4.4vw,61px)/1.08 "Outfit",sans-serif;letter-spacing:-.04em;max-width:540px}
+.home-contact h2#contact-heading span{display:block;color:#ff926f}
+.home-contact__lead{font:500 18px/1.75 "DM Sans",sans-serif;margin:0 0 19px;color:#fff}
+.home-contact__body{font:400 15px/1.9 "DM Sans",sans-serif;color:#c3d0df;margin:0}
+.home-contact__social{margin-top:37px;padding-top:29px;border-top:1px solid #ffffff21}
+.home-contact__social h3{font:500 20px/1.4 "Outfit",sans-serif;margin:0 0 11px}
+.home-contact__social>p{font:400 13px/1.8 "DM Sans",sans-serif;color:#c3d0df;margin:0 0 20px;max-width:390px}
+.contact-socials{display:flex;gap:10px}
+.contact-socials a{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff29;border-radius:12px;background:#ffffff07;color:#fff;transition:background .25s,transform .25s}
+.contact-socials a:hover{background:#f05228;transform:translateY(-3px)}
+.contact-socials svg{width:19px;height:19px;fill:currentColor}
+.contact-socials a[aria-label*="Instagram"] svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.contact-socials .fill-dot{fill:currentColor;stroke:none}
+.appointment-card{position:relative;padding:clamp(28px,3vw,43px);background:#fff;border:1px solid #ffffff;border-radius:28px;box-shadow:0 28px 75px #020f2940;color:#101828}
+.appointment-card:before{content:"";position:absolute;left:43px;top:0;width:65px;height:4px;background:#f05228;border-radius:0 0 4px 4px}
+.appointment-card__heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.appointment-card__heading h2{font:600 29px/1.15 "Outfit",sans-serif;letter-spacing:-.035em;margin:0}
+.appointment-card__heading>span{display:grid;place-items:center;border-radius:50%;background:#edf3fb;color:#134a99;width:40px;height:40px;flex:none;font-size:24px}
+.appointment-form{display:grid;gap:19px}
+.appointment-form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.appointment-form label{display:flex;flex-direction:column;gap:8px;min-width:0;font:500 12px/1.4 "DM Sans",sans-serif;color:#344054}
+.appointment-form input,.appointment-form select,.appointment-form textarea{width:100%;min-width:0;box-sizing:border-box;background:#f7f9fc;border:1px solid #dfe5ee;border-radius:10px;padding:13px 14px;color:#101828;font:400 14px/1.5 "DM Sans",sans-serif;transition:border-color .2s,box-shadow .2s}
+.appointment-form input,.appointment-form select{min-height:49px}.appointment-form textarea{resize:vertical;min-height:108px}
+.appointment-form input::placeholder,.appointment-form textarea::placeholder{color:#7b8798;opacity:1}
+.appointment-form input:focus,.appointment-form select:focus,.appointment-form textarea:focus{outline:none;border-color:#134a99;box-shadow:0 0 0 3px #134a9914;background:#fff}
+.appointment-form__submit{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#f05228;color:white;padding:17px 22px;min-height:56px;border:0;border-radius:11px;cursor:pointer;font:500 16px/1.4 "Outfit",sans-serif;transition:background .2s,box-shadow .2s}
+.appointment-form__submit:hover{background:#d94018;box-shadow:0 8px 20px #f0522826}.appointment-form__submit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.home-contact a:focus-visible,.appointment-form__submit:focus-visible{outline:3px solid #ff926f;outline-offset:4px}
+.appointment-form__status{margin:0;font:400 13px/1.7 "DM Sans",sans-serif;color:#344054}.appointment-form__status[hidden]{display:none}
+@media(max-width:900px){.home-contact__inner{gap:40px}.appointment-card{padding:28px}.appointment-card__heading h2{font-size:26px}.appointment-form__row{grid-template-columns:1fr}.home-contact h2#contact-heading{font-size:46px}}
+@media(max-width:700px){.home-contact__inner{grid-template-columns:1fr;gap:38px}.home-contact{padding:72px 20px}.home-contact__copy{max-width:560px}.home-contact h2#contact-heading{font-size:43px}.home-contact__symbol{margin-bottom:23px}.home-contact__social{margin-top:28px;padding-top:24px}.appointment-form__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.appointment-card{padding:29px 22px;border-radius:22px}.appointment-form__row{grid-template-columns:1fr}.appointment-card__heading h2{font-size:27px}.appointment-card__heading>span{width:34px;height:34px}.home-contact h2#contact-heading{font-size:39px}.home-contact__lead{font-size:16px}.appointment-form input,.appointment-form select,.appointment-form textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.home-contact *{transition:none!important}.contact-socials a:hover{transform:none}}
