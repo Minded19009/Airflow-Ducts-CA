@@ -81,3 +81,58 @@
   restartProgress();
   startTimer();
 })();
+
+(() => {
+  "use strict";
+
+  const pricing = document.querySelector("[data-home-pricing]");
+  if (!pricing) return;
+
+  const tabs = [...pricing.querySelectorAll("[data-pricing-tab]")];
+  const panels = [...pricing.querySelectorAll("[data-pricing-panel]")];
+
+  const selectProvince = (province, moveFocus = false) => {
+    const selectedTab = tabs.find((tab) => tab.dataset.pricingTab === province);
+    const selectedPanel = panels.find((panel) => panel.dataset.pricingPanel === province);
+    if (!selectedTab || !selectedPanel) return;
+
+    tabs.forEach((tab) => {
+      const isSelected = tab === selectedTab;
+      tab.classList.toggle("is-active", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.tabIndex = isSelected ? 0 : -1;
+    });
+
+    panels.forEach((panel) => {
+      const isSelected = panel === selectedPanel;
+      panel.hidden = !isSelected;
+      panel.classList.toggle("is-active", isSelected);
+    });
+
+    selectedTab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    if (moveFocus) selectedTab.focus();
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectProvince(tab.dataset.pricingTab));
+
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = index;
+
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        nextIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        nextIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabs.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      selectProvince(tabs[nextIndex].dataset.pricingTab, true);
+    });
+  });
+})();

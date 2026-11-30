@@ -1,13 +1,13 @@
-# Airflow Ducts — Homepage Why Choose Us V8
+# Airflow Ducts — Homepage Pricing V9
 
-This cumulative homepage review package contains all approved global components and homepage sections plus the redesigned Why Choose Us section.
+This cumulative homepage review package contains all approved global components and homepage sections plus the redesigned Pricing section.
 
 ## Files
 
 - `index.html` — approved global components plus the redesigned homepage hero
 - `assets/css/global.css` — all global component styling and responsive behavior
 - `assets/js/global.js` — approved navbar behavior plus the 3.5-second, 24-hour visitor-notice logic
-- `assets/css/index.css` — homepage-only Hero, About, Services, Hidden Benefits and Why Choose Us styling and responsive behavior
+- `assets/css/index.css` — homepage-only Hero, About, Services, Hidden Benefits, Why Choose Us and Pricing styling and responsive behavior
 - `assets/js/index.js` — homepage-only five-second slideshow, fade, Keyburns and manual controls
 - `assets/images/` — local Airflow logo and favicon
 - `assets/fonts/` — local Outfit font files
@@ -27,3 +27,5 @@ The Services section uses a dark responsive bento grid, the four original local 
 The Hidden Benefits section replaces the carousel with six fully visible responsive cards while preserving the existing wording exactly.
 
 The Why Choose Us section uses the original technician cutout in a branded navy visual panel and presents the exact existing introduction and four trust points in responsive cards.
+
+The Pricing section provides accessible province tabs for Ontario, Alberta, Saskatchewan, Manitoba and British Columbia. Each tab retains the existing Basic and Premium prices, services, notes and Book Now actions in a fully responsive card layout.
