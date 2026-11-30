@@ -174,3 +174,69 @@
  new ResizeObserver(update).observe(track);
  update();
 })();
+
+/* Smooth province disclosures, with a restrained spring settle. */
+(() => {
+  const items = [...document.querySelectorAll('details.coverage-region')];
+  if (!items.length || !Element.prototype.animate) return;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const states = new Map();
+  items.forEach(item => {
+    // Manage the group here so closing panels can finish their animation.
+    item.removeAttribute('name');
+    states.set(item, { expanded: item.open, animation: null });
+  });
+  function settle(item) {
+    const state = states.get(item);
+    if (state.animation) {
+      state.animation.onfinish = null;
+      state.animation.cancel();
+      state.animation = null;
+    }
+    item.open = state.expanded;
+    item.style.removeProperty('height');
+  }
+  function toggle(item, expanded) {
+    const state = states.get(item);
+    const start = item.getBoundingClientRect().height;
+    if (state.animation) {
+      state.animation.onfinish = null;
+      state.animation.cancel();
+    }
+    state.expanded = expanded;
+    if (reducedMotion.matches) { settle(item); return; }
+    item.open = true;
+    item.style.removeProperty('height');
+    const border = parseFloat(getComputedStyle(item).borderTopWidth) + parseFloat(getComputedStyle(item).borderBottomWidth);
+    const end = expanded ? item.getBoundingClientRect().height : item.querySelector('summary').getBoundingClientRect().height + border;
+    const bounce = Math.min(8, Math.abs(end - start) * 0.045);
+    item.style.height = `${start}px`;
+    const frames = expanded ? [
+      { height: `${start}px`, offset: 0, easing: 'cubic-bezier(.22,.7,.25,1)' },
+      { height: `${end + bounce}px`, offset: .72, easing: 'ease-in-out' },
+      { height: `${end - bounce * .28}px`, offset: .88, easing: 'ease-out' },
+      { height: `${end}px`, offset: 1 }
+    ] : [
+      { height: `${start}px`, offset: 0, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { height: `${end}px`, offset: .7, easing: 'ease-out' },
+      { height: `${end + bounce}px`, offset: .84, easing: 'ease-in-out' },
+      { height: `${end}px`, offset: 1 }
+    ];
+    const animation = item.animate(frames, { duration: expanded ? 560 : 480, fill: 'forwards' });
+    state.animation = animation;
+    animation.onfinish = () => { if (state.animation === animation) settle(item); };
+  }
+  items.forEach(item => item.querySelector('summary').addEventListener('click', event => {
+    event.preventDefault();
+    const expanded = !states.get(item).expanded;
+    if (expanded) items.forEach(other => {
+      if (other !== item && states.get(other).expanded) toggle(other, false);
+    });
+    toggle(item, expanded);
+  }));
+  let width = innerWidth;
+  window.addEventListener('resize', () => {
+    if (innerWidth !== width) { width = innerWidth; items.forEach(settle); }
+  }, { passive: true });
+  reducedMotion.addEventListener('change', () => items.forEach(settle));
+})();
