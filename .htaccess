@@ -2,4 +2,5 @@
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^about/?$ about.html [L]
+RewriteRule ^contact/?$ contact.html [L]
 </IfModule>

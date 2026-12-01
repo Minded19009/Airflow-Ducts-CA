@@ -1,0 +1,75 @@
+/* Contact hero. Shared section styles below are copied from the approved homepage. */
+.contact-hero{position:relative;isolation:isolate;overflow:hidden;background:#edf3fa;padding:76px 24px 86px;color:#092548}
+.contact-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 20% 80%,#d4e2f4,transparent 58%),radial-gradient(ellipse at 90% 10%,#ffe5d970,transparent 45%)}
+.contact-hero__inner{position:relative;max-width:1200px;margin:auto;display:flex;flex-direction:column;align-items:center;text-align:center}
+.contact-hero__symbol{display:grid;place-items:center;width:64px;height:64px;background:#fff;border:1px solid #dce5f0;border-radius:19px;box-shadow:0 10px 30px #134a990a;transform:rotate(-7deg);margin-bottom:22px}
+.contact-hero__symbol svg{width:34px;height:34px;fill:none;stroke:#f05228;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform:rotate(7deg)}
+.contact-hero h1{font:600 clamp(56px,7vw,88px)/1.05 "Outfit",sans-serif;letter-spacing:-.045em;margin:0 0 25px;display:flex;align-items:baseline;gap:8px}
+.contact-hero h1>span{width:11px;height:11px;border-radius:50%;background:#f05228}
+.contact-hero__breadcrumb{display:flex;align-items:center;justify-content:center;gap:15px;font:600 12px/1.6 "DM Sans",sans-serif;letter-spacing:.09em}
+.contact-hero__breadcrumb a{color:#134a99;text-decoration:none}.contact-hero__breadcrumb a:hover{text-decoration:underline;text-underline-offset:4px}.contact-hero__breadcrumb>span:first-of-type{color:#f05228}
+.contact-hero__rings{position:absolute;z-index:-1;width:560px;height:560px;border:1px solid #134a990c;border-radius:50%;right:-200px;top:-170px;box-shadow:0 0 0 70px #134a9903,0 0 0 140px #134a9903}
+@media(max-width:600px){.contact-hero{padding:55px 20px 60px}.contact-hero__symbol{width:56px;height:56px;margin-bottom:19px}.contact-hero h1{margin-bottom:22px}.contact-hero__breadcrumb{font-size:11px;gap:12px}}
+/* Exact homepage provincial cards and appointment section. */
+
+.province-gallery{padding:0 24px clamp(72px,7vw,110px);background:#fff}
+.province-gallery__grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.province-place{min-width:0;overflow:hidden;border-radius:22px;border:1px solid #e1e7f0;background:#f7f9fc;box-shadow:0 8px 24px #0b306006;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s}
+.province-place__photo{position:relative;height:224px;overflow:hidden;background:#0b3060}
+.province-place__photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071c3820 30%,#071c38e8 100%);pointer-events:none}
+.province-place__photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.province-place__code{position:absolute;z-index:1;top:16px;left:16px;border:1px solid #ffffff50;border-radius:9px;padding:7px 9px;color:white;background:#0b306077;backdrop-filter:blur(8px);font:600 11px/1 "DM Sans",sans-serif;letter-spacing:.09em}
+.province-place h2{position:absolute;z-index:1;bottom:21px;left:20px;right:12px;margin:0;font:500 23px/1.13 "Outfit",sans-serif;letter-spacing:-.025em;color:#fff}
+.province-place__info{padding:23px 20px 25px;border-top:3px solid #f05228}
+.province-place__label{display:flex;gap:7px;align-items:center;margin:0 0 12px;font:600 11px/1.4 "DM Sans",sans-serif;text-transform:uppercase;letter-spacing:.1em;color:#134a99}
+.province-place__label svg{width:16px;height:18px;fill:none;stroke:#e64a24;stroke-width:1.7;flex:none}
+.province-place__address{margin:0;color:#536176;font:400 13px/1.8 "DM Sans",sans-serif;overflow-wrap:break-word}
+@media(hover:hover) and (pointer:fine){.province-place:hover{transform:translateY(-7px);box-shadow:0 18px 35px #0b306015;border-color:#bacce5}.province-place:hover img{transform:scale(1.065)}}
+@media(max-width:1100px){.province-gallery__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.province-place{grid-column:span 2}.province-place:nth-last-child(-n+2){grid-column:span 3}.province-place__address{font-size:14px}.province-place__photo{height:230px}}
+@media(max-width:800px){.province-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.province-place,.province-place:nth-last-child(-n+2){grid-column:auto}.province-place:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.province-place:last-child .province-place__info{border-top:0;border-left:3px solid #f05228;display:flex;flex-direction:column;justify-content:center}.province-place__photo{height:210px}}
+@media(max-width:520px){.province-gallery{padding:0 20px 72px}.province-gallery__grid{grid-template-columns:minmax(0,1fr);gap:18px}.province-place,.province-place:last-child{display:block;grid-column:auto;border-radius:20px}.province-place__photo{height:195px}.province-place h2{font-size:26px}.province-place__info,.province-place:last-child .province-place__info{padding:20px 22px;border-left:0;border-top:3px solid #f05228}.province-place__address{font-size:14px}.province-place__label{margin-bottom:8px}}
+@media(prefers-reduced-motion:reduce){.province-place,.province-place__photo img{transition:none}.province-place:hover,.province-place:hover img{transform:none}}
+
+/* V15 — contact finale, scoped to preserve approved sections. */
+.home-contact{position:relative;isolation:isolate;overflow:hidden;background:#092548;color:#fff;padding:clamp(76px,8vw,118px) 24px}
+.home-contact:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0 0,#1b508570,transparent 55%),linear-gradient(115deg,transparent 55%,#ffffff03 55%,#ffffff03 75%,transparent 75%)}
+.home-contact__glow{position:absolute;z-index:-1;width:550px;height:550px;border-radius:50%;right:-270px;bottom:-250px;background:#f0522819;box-shadow:0 0 150px 75px #f0522810;pointer-events:none}
+.home-contact__inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,88px);align-items:center}
+.home-contact__symbol{width:64px;height:64px;display:grid;place-items:center;border:1px solid #ffffff24;border-radius:18px;background:#ffffff08;margin-bottom:30px;transform:rotate(-6deg)}
+.home-contact__symbol svg{width:35px;height:35px;fill:none;stroke:#ff825f;stroke-width:1.7;transform:rotate(6deg)}
+.home-contact h2#contact-heading{margin:0 0 27px;font:600 clamp(40px,4.4vw,61px)/1.08 "Outfit",sans-serif;letter-spacing:-.04em;max-width:540px}
+.home-contact h2#contact-heading span{display:block;color:#ff926f}
+.home-contact__lead{font:500 18px/1.75 "DM Sans",sans-serif;margin:0 0 19px;color:#fff}
+.home-contact__body{font:400 15px/1.9 "DM Sans",sans-serif;color:#c3d0df;margin:0}
+.home-contact__social{margin-top:37px;padding-top:29px;border-top:1px solid #ffffff21}
+.home-contact__social h3{font:500 20px/1.4 "Outfit",sans-serif;margin:0 0 11px}
+.home-contact__social>p{font:400 13px/1.8 "DM Sans",sans-serif;color:#c3d0df;margin:0 0 20px;max-width:390px}
+.contact-socials{display:flex;gap:10px}
+.contact-socials a{width:44px;height:44px;display:grid;place-items:center;border:1px solid #ffffff29;border-radius:12px;background:#ffffff07;color:#fff;transition:background .25s,transform .25s}
+.contact-socials a:hover{background:#f05228;transform:translateY(-3px)}
+.contact-socials svg{width:19px;height:19px;fill:currentColor}
+.contact-socials a[aria-label*="Instagram"] svg{fill:none;stroke:currentColor;stroke-width:1.7}
+.contact-socials .fill-dot{fill:currentColor;stroke:none}
+.appointment-card{position:relative;padding:clamp(28px,3vw,43px);background:#fff;border:1px solid #ffffff;border-radius:28px;box-shadow:0 28px 75px #020f2940;color:#101828}
+.appointment-card:before{content:"";position:absolute;left:43px;top:0;width:65px;height:4px;background:#f05228;border-radius:0 0 4px 4px}
+.appointment-card__heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}
+.appointment-card__heading h2{font:600 29px/1.15 "Outfit",sans-serif;letter-spacing:-.035em;margin:0}
+.appointment-card__heading>span{display:grid;place-items:center;border-radius:50%;background:#edf3fb;color:#134a99;width:40px;height:40px;flex:none;font-size:24px}
+.appointment-form{display:grid;gap:19px}
+.appointment-form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.appointment-form label{display:flex;flex-direction:column;gap:8px;min-width:0;font:500 12px/1.4 "DM Sans",sans-serif;color:#344054}
+.appointment-form input,.appointment-form select,.appointment-form textarea{width:100%;min-width:0;box-sizing:border-box;background:#f7f9fc;border:1px solid #dfe5ee;border-radius:10px;padding:13px 14px;color:#101828;font:400 14px/1.5 "DM Sans",sans-serif;transition:border-color .2s,box-shadow .2s}
+.appointment-form input,.appointment-form select{min-height:49px}.appointment-form textarea{resize:vertical;min-height:108px}
+.appointment-form input::placeholder,.appointment-form textarea::placeholder{color:#7b8798;opacity:1}
+.appointment-form input:focus,.appointment-form select:focus,.appointment-form textarea:focus{outline:none;border-color:#134a99;box-shadow:0 0 0 3px #134a9914;background:#fff}
+.appointment-form__submit{display:flex;align-items:center;justify-content:space-between;gap:15px;background:#f05228;color:white;padding:17px 22px;min-height:56px;border:0;border-radius:11px;cursor:pointer;font:500 16px/1.4 "Outfit",sans-serif;transition:background .2s,box-shadow .2s}
+.appointment-form__submit:hover{background:#d94018;box-shadow:0 8px 20px #f0522826}.appointment-form__submit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7}
+.home-contact a:focus-visible,.appointment-form__submit:focus-visible{outline:3px solid #ff926f;outline-offset:4px}
+.appointment-form__status{margin:0;font:400 13px/1.7 "DM Sans",sans-serif;color:#344054}.appointment-form__status[hidden]{display:none}
+@media(max-width:900px){.home-contact__inner{gap:40px}.appointment-card{padding:28px}.appointment-card__heading h2{font-size:26px}.appointment-form__row{grid-template-columns:1fr}.home-contact h2#contact-heading{font-size:46px}}
+@media(max-width:700px){.home-contact__inner{grid-template-columns:1fr;gap:38px}.home-contact{padding:72px 20px}.home-contact__copy{max-width:560px}.home-contact h2#contact-heading{font-size:43px}.home-contact__symbol{margin-bottom:23px}.home-contact__social{margin-top:28px;padding-top:24px}.appointment-form__row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){.appointment-card{padding:29px 22px;border-radius:22px}.appointment-form__row{grid-template-columns:1fr}.appointment-card__heading h2{font-size:27px}.appointment-card__heading>span{width:34px;height:34px}.home-contact h2#contact-heading{font-size:39px}.home-contact__lead{font-size:16px}.appointment-form input,.appointment-form select,.appointment-form textarea{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.home-contact *{transition:none!important}.contact-socials a:hover{transform:none}}
+
+/* Spacing between the standalone hero and the reused cards. */
+.contact-hero + .province-gallery{padding-top:clamp(56px,6vw,86px)}
