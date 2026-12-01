@@ -10,4 +10,5 @@ RewriteRule ^manitoba/?$ manitoba.html [L]
 RewriteRule ^british-columbia/?$ british-columbia.html [L]
 RewriteRule ^ducts-and-vents-cleaning/?$ ducts-and-vents-cleaning.html [L]
 RewriteRule ^furnace-and-ac-cleaning/?$ furnace-and-ac-cleaning.html [L]
+RewriteRule ^dryer-vent-cleaning/?$ dryer-vent-cleaning.html [L]
 </IfModule>
