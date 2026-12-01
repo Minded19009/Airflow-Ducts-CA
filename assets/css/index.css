@@ -276,6 +276,7 @@
   height: 8px;
   z-index: 2;
   background: linear-gradient(90deg, var(--airflow-blue) 0 33%, var(--airflow-orange) 33% 66%, rgba(255, 255, 255, 0.92) 66% 100%);
+  visibility: hidden;
 }
 
 @media (min-width: 1600px) {
