@@ -4,4 +4,5 @@ RewriteEngine On
 RewriteRule ^about/?$ about.html [L]
 RewriteRule ^contact/?$ contact.html [L]
 RewriteRule ^ontario/?$ ontario.html [L]
+RewriteRule ^alberta/?$ alberta.html [L]
 </IfModule>
