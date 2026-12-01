@@ -8,4 +8,5 @@ RewriteRule ^alberta/?$ alberta.html [L]
 RewriteRule ^saskatchewan/?$ saskatchewan.html [L]
 RewriteRule ^manitoba/?$ manitoba.html [L]
 RewriteRule ^british-columbia/?$ british-columbia.html [L]
+RewriteRule ^ducts-and-vents-cleaning/?$ ducts-and-vents-cleaning.html [L]
 </IfModule>
