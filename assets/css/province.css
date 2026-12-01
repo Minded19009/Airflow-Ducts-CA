@@ -41,3 +41,7 @@
 .province-areas li{display:block;padding-left:36px}
 .province-areas li:before{top:calc(18px + .825em - 3px)}
 @media(max-width:520px){.province-areas li:before{top:calc(16px + .825em - 3px)}}
+
+/* Fit the longer province name without changing other province pages. */
+.province-page--saskatchewan .province-hero h1{font-size:clamp(36px,5.2vw,75px);overflow-wrap:normal}
+@media(max-width:520px){.province-page--saskatchewan .province-hero h1{font-size:clamp(35px,10vw,52px)}}
