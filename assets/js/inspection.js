@@ -13,12 +13,4 @@
    animation.onfinish=()=>{item.open=expanded;item.style.removeProperty('height');item.style.removeProperty('overflow');animation=null;};
   });
  });
- const form=document.querySelector('#inspection-question-form');
- form?.addEventListener('submit',event=>{
-  event.preventDefault();if(!form.reportValidity())return;
-  const data=new FormData(form);
-  const body=['Name: '+data.get('name'),'Email: '+data.get('email'),'Phone: '+data.get('phone'),'','Message:',data.get('message')].join('\n');
-  form.querySelector('[role="status"]').textContent='Your email app will open with your question. Please send it from there.';
-  window.location.href='mailto:contact@airflowducts.ca?subject='+encodeURIComponent('Full System Inspection — Question')+'&body='+encodeURIComponent(body);
- });
 })();

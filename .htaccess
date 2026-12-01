@@ -1,15 +1,53 @@
-# Apache: serve the new About page at the existing navigation URL.
+# Airflow Ducts — Apache document-root deployment.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule ^about/?$ about.html [L]
-RewriteRule ^contact/?$ contact.html [L]
-RewriteRule ^ontario/?$ ontario.html [L]
-RewriteRule ^alberta/?$ alberta.html [L]
-RewriteRule ^saskatchewan/?$ saskatchewan.html [L]
-RewriteRule ^manitoba/?$ manitoba.html [L]
-RewriteRule ^british-columbia/?$ british-columbia.html [L]
-RewriteRule ^ducts-and-vents-cleaning/?$ ducts-and-vents-cleaning.html [L]
-RewriteRule ^furnace-and-ac-cleaning/?$ furnace-and-ac-cleaning.html [L]
-RewriteRule ^dryer-vent-cleaning/?$ dryer-vent-cleaning.html [L]
-RewriteRule ^full-system-inspection/?$ full-system-inspection.html [L]
+# Only redirect GET/HEAD; preserve form POST bodies.
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://www.airflowducts.ca/ [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteCond %{THE_REQUEST} \s/+([^?\ ]+)\.html(?:[?\s]) [NC]
+RewriteRule ^(about|contact|ducts-and-vents-cleaning|furnace-and-ac-cleaning|dryer-vent-cleaning|full-system-inspection|ontario|alberta|saskatchewan|manitoba|british-columbia)\.html$ https://www.airflowducts.ca/$1/ [R=301,L]
+RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+RewriteRule ^(about|contact|ducts-and-vents-cleaning|furnace-and-ac-cleaning|dryer-vent-cleaning|full-system-inspection|ontario|alberta|saskatchewan|manitoba|british-columbia)$ https://www.airflowducts.ca/$1/ [R=301,L]
+# Upgrade host/protocol after path normalization. Avoid proxy HTTPS loops.
+RewriteCond %{HTTP_HOST} !^www\.airflowducts\.ca$ [NC]
+RewriteRule ^ https://www.airflowducts.ca%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !^https$ [NC]
+RewriteRule ^ https://www.airflowducts.ca%{REQUEST_URI} [R=301,L]
+# Retired navigation destinations, mapped to related content.
+RewriteRule ^services/?$ /ducts-and-vents-cleaning/ [R=301,L]
+RewriteRule ^states/?$ /#coverage-title [R=301,L,NE]
+# Former WordPress sitemap endpoint.
+RewriteRule ^sitemap_index\.xml$ /sitemap.xml [R=301,L]
+# Preserve files and real directories (including PHP form endpoint).
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^about/$ about.html [L]
+RewriteRule ^contact/$ contact.html [L]
+RewriteRule ^ducts-and-vents-cleaning/$ ducts-and-vents-cleaning.html [L]
+RewriteRule ^furnace-and-ac-cleaning/$ furnace-and-ac-cleaning.html [L]
+RewriteRule ^dryer-vent-cleaning/$ dryer-vent-cleaning.html [L]
+RewriteRule ^full-system-inspection/$ full-system-inspection.html [L]
+RewriteRule ^ontario/$ ontario.html [L]
+RewriteRule ^alberta/$ alberta.html [L]
+RewriteRule ^saskatchewan/$ saskatchewan.html [L]
+RewriteRule ^manitoba/$ manitoba.html [L]
+RewriteRule ^british-columbia/$ british-columbia.html [L]
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json application/xml text/xml image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 day"
+ExpiresByType application/javascript "access plus 1 day"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType font/ttf "access plus 30 days"
 </IfModule>

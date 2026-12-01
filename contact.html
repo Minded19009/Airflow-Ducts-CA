@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Contact | Airflow Ducts</title>
+  <title>Contact Airflow Ducts | Book a Cleaning Appointment</title>
   <link rel="icon" href="/assets/images/favicon.png" sizes="32x32">
   
   <link rel="stylesheet" href="/assets/vendor/lenis/lenis.css">
@@ -14,6 +14,25 @@
   <link rel="stylesheet" href="/assets/css/contact.css">
   <script src="/assets/js/global.js" defer></script>
   <script src="/assets/js/contact.js" defer></script>
+  <script src="/assets/js/forms.js" defer></script>
+
+  <!-- Page metadata; approved visible content unchanged. -->
+  <meta name="description" content="Contact Airflow Ducts for a quote, cleaning appointment or free inspection. Serving homes and businesses across five Canadian provinces.">
+  <meta name="robots" content="index, follow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact Airflow Ducts | Book a Cleaning Appointment">
+  <meta name="twitter:description" content="Contact Airflow Ducts for a quote, cleaning appointment or free inspection. Serving homes and businesses across five Canadian provinces.">
+  <meta name="twitter:image" content="https://www.airflowducts.ca/assets/images/Hero-Img-1.webp">
+  <link rel="canonical" href="https://www.airflowducts.ca/contact/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Airflow Ducts">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:title" content="Contact Airflow Ducts | Book a Cleaning Appointment">
+  <meta property="og:description" content="Contact Airflow Ducts for a quote, cleaning appointment or free inspection. Serving homes and businesses across five Canadian provinces.">
+  <meta property="og:url" content="https://www.airflowducts.ca/contact/">
+  <meta property="og:image" content="https://www.airflowducts.ca/assets/images/Hero-Img-1.webp">
+  <meta property="og:image:alt" content="Contact — Airflow Ducts">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://www.airflowducts.ca/#organization", "name": "Airflow Ducts", "url": "https://www.airflowducts.ca/", "logo": {"@type": "ImageObject", "url": "https://www.airflowducts.ca/assets/images/airflow-logo.png"}, "telephone": "+1-647-362-3584", "email": "contact@airflowducts.ca", "areaServed": [{"@type": "AdministrativeArea", "name": "Ontario"}, {"@type": "AdministrativeArea", "name": "Alberta"}, {"@type": "AdministrativeArea", "name": "Saskatchewan"}, {"@type": "AdministrativeArea", "name": "Manitoba"}, {"@type": "AdministrativeArea", "name": "British Columbia"}]}, {"@type": "WebSite", "@id": "https://www.airflowducts.ca/#website", "url": "https://www.airflowducts.ca/", "name": "Airflow Ducts", "publisher": {"@id": "https://www.airflowducts.ca/#organization"}, "inLanguage": "en-CA"}, {"@type": "ContactPage", "@id": "https://www.airflowducts.ca/contact/#webpage", "url": "https://www.airflowducts.ca/contact/", "name": "Contact Airflow Ducts | Book a Cleaning Appointment", "description": "Contact Airflow Ducts for a quote, cleaning appointment or free inspection. Serving homes and businesses across five Canadian provinces.", "isPartOf": {"@id": "https://www.airflowducts.ca/#website"}, "about": {"@id": "https://www.airflowducts.ca/#organization"}, "inLanguage": "en-CA", "breadcrumb": {"@id": "https://www.airflowducts.ca/contact/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://www.airflowducts.ca/contact/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.airflowducts.ca/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://www.airflowducts.ca/contact/"}]}]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -236,7 +255,7 @@
         </div>
         <div class="appointment-card">
           <div class="appointment-card__heading"><h2>Book An Appointment</h2><span aria-hidden="true">↗</span></div>
-          <form class="appointment-form" id="appointment-form">
+          <form class="appointment-form" id="appointment-form" action="/contact-form-handler.php" method="post" data-airflow-form><input type="hidden" name="form_type" value="appointment"><div hidden aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="appointment-form__row">
               <label for="appointment-name">Name<input id="appointment-name" name="name" type="text" placeholder="Name" autocomplete="name" required></label>
               <label for="appointment-email">Email<input id="appointment-email" name="email" type="email" placeholder="Email" autocomplete="email" required></label>
