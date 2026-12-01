@@ -1,0 +1,5 @@
+# Apache: serve the new About page at the existing navigation URL.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^about/?$ about.html [L]
+</IfModule>
