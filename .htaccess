@@ -7,4 +7,5 @@ RewriteRule ^ontario/?$ ontario.html [L]
 RewriteRule ^alberta/?$ alberta.html [L]
 RewriteRule ^saskatchewan/?$ saskatchewan.html [L]
 RewriteRule ^manitoba/?$ manitoba.html [L]
+RewriteRule ^british-columbia/?$ british-columbia.html [L]
 </IfModule>
