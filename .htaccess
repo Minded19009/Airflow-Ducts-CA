@@ -6,4 +6,5 @@ RewriteRule ^contact/?$ contact.html [L]
 RewriteRule ^ontario/?$ ontario.html [L]
 RewriteRule ^alberta/?$ alberta.html [L]
 RewriteRule ^saskatchewan/?$ saskatchewan.html [L]
+RewriteRule ^manitoba/?$ manitoba.html [L]
 </IfModule>
