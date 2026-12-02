@@ -310,31 +310,44 @@
 
 @media (max-width: 768px) {
   .home-hero {
-    min-height: max(620px, calc(100svh - var(--header-height)));
+    min-height: 0;
   }
 
-  .home-hero__slide:nth-child(1) img {
-    object-position: 60% center;
+  /* Mobile focal points keep the people and dryer in the visible crop. */
+  .home-hero__slide:nth-child(n) img {
+    object-position: 90% 50%;
+    transform: none;
   }
 
-  .home-hero__slide:nth-child(2) img {
-    object-position: 61% center;
-  }
+  .home-hero__slide:nth-child(2) img { object-position: 80% 50%; }
+  .home-hero__slide:nth-child(3) img { object-position: 100% 50%; }
 
-  .home-hero__slide:nth-child(3) img {
-    object-position: 67% center;
+  .home-hero__slide.is-active img {
+    animation: none;
   }
 
   .home-hero__overlay {
-    background:
-      linear-gradient(90deg, rgba(3, 12, 26, 0.9) 0%, rgba(3, 12, 26, 0.7) 60%, rgba(3, 12, 26, 0.42) 100%),
-      linear-gradient(180deg, rgba(3, 12, 26, 0.2) 0%, rgba(3, 12, 26, 0.12) 45%, rgba(3, 12, 26, 0.66) 100%);
+    background: linear-gradient(180deg,
+      rgba(3, 12, 26, 0.22) 0%,
+      rgba(3, 12, 26, 0.40) 32%,
+      rgba(3, 12, 26, 0.54) 65%,
+      rgba(3, 12, 26, 0.66) 100%);
+  }
+
+  .home-hero h1,
+  .home-hero__content > p {
+    text-shadow: 0 2px 12px rgba(3, 12, 26, 0.65);
+  }
+
+  .home-hero__content > p {
+    color: #fff;
   }
 
   .home-hero__inner {
-    justify-content: flex-end;
-    padding-top: 80px;
-    padding-bottom: 116px;
+    justify-content: center;
+    min-height: 0;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
 
   .home-hero__content {
@@ -353,7 +366,9 @@
   }
 
   .home-hero__controls {
-    bottom: 34px;
+    position: static;
+    margin-top: 32px;
+    bottom: auto;
   }
 
   .home-hero__progress {
@@ -363,11 +378,11 @@
 
 @media (max-width: 520px) {
   .home-hero {
-    min-height: max(650px, calc(100svh - var(--header-height)));
+    min-height: 0;
   }
 
   .home-hero__inner {
-    padding: 88px 20px 112px;
+    padding: 40px 20px;
   }
 
   .home-hero__content {
