@@ -2550,7 +2550,7 @@
 
 /* V14 — provincial photo cards; all addresses available on every device. */
 .province-gallery{padding:0 24px clamp(72px,7vw,110px);background:#fff}
-.province-gallery__grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;align-items:stretch}
+.province-gallery__grid{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
 .province-place{min-width:0;overflow:hidden;border-radius:22px;border:1px solid #e1e7f0;background:#f7f9fc;box-shadow:0 8px 24px #0b306006;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s,border-color .45s}
 .province-place__photo{position:relative;height:224px;overflow:hidden;background:#0b3060}
 .province-place__photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#071c3820 30%,#071c38e8 100%);pointer-events:none}
@@ -2562,8 +2562,8 @@
 .province-place__label svg{width:16px;height:18px;fill:none;stroke:#e64a24;stroke-width:1.7;flex:none}
 .province-place__address{margin:0;color:#536176;font:400 13px/1.8 "DM Sans",sans-serif;overflow-wrap:break-word}
 @media(hover:hover) and (pointer:fine){.province-place:hover{transform:translateY(-7px);box-shadow:0 18px 35px #0b306015;border-color:#bacce5}.province-place:hover img{transform:scale(1.065)}}
-@media(max-width:1100px){.province-gallery__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.province-place{grid-column:span 2}.province-place:nth-last-child(-n+2){grid-column:span 3}.province-place__address{font-size:14px}.province-place__photo{height:230px}}
-@media(max-width:800px){.province-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.province-place,.province-place:nth-last-child(-n+2){grid-column:auto}.province-place:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}.province-place:last-child .province-place__info{border-top:0;border-left:3px solid #f05228;display:flex;flex-direction:column;justify-content:center}.province-place__photo{height:210px}}
+@media(max-width:1100px){.province-gallery__grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}.province-place{grid-column:span 2}.province-place:nth-last-child(-n+2){grid-column:span 2}.province-place__address{font-size:14px}.province-place__photo{height:230px}}
+@media(max-width:800px){.province-gallery__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.province-place,.province-place:nth-last-child(-n+2){grid-column:auto}.province-place:last-child{grid-column:auto;display:block}.province-place:last-child .province-place__info{border-top:3px solid #f05228;border-left:0}.province-place__photo{height:210px}}
 @media(max-width:520px){.province-gallery{padding:0 20px 72px}.province-gallery__grid{grid-template-columns:minmax(0,1fr);gap:18px}.province-place,.province-place:last-child{display:block;grid-column:auto;border-radius:20px}.province-place__photo{height:195px}.province-place h2{font-size:26px}.province-place__info,.province-place:last-child .province-place__info{padding:20px 22px;border-left:0;border-top:3px solid #f05228}.province-place__address{font-size:14px}.province-place__label{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){.province-place,.province-place__photo img{transition:none}.province-place:hover,.province-place:hover img{transform:none}}
 
